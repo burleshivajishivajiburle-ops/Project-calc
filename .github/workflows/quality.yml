@@ -87,7 +87,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
       - name: mypy
-        run: mypy answers/src practice/src
+        run: mypy src --explicit-package-bases
 
   tests:
     name: Tests and coverage
@@ -113,7 +113,7 @@ jobs:
           pip install -e .
       - name: Run pytest with coverage (enforces threshold via pytest.ini)
         run: |
-          pytest --cov=answers.src --cov=practice.src --cov-report=xml --cov-report=term-missing -q -ra
+          pytest --cov=src --cov-report=xml --cov-report=term-missing -q -ra
       - name: Upload coverage XML
         uses: actions/upload-artifact@v4
         with:
@@ -138,6 +138,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
       - name: Bandit (code scan)
-        run: bandit -q -r answers/src practice/src -x tests
+        run: bandit -q -r src -x tests
       - name: pip-audit (dependencies)
         run: pip-audit -r requirements.txt || true
