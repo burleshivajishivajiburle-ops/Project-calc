@@ -86,9 +86,9 @@ def build_parser() -> argparse.ArgumentParser:
 def execute_operation(operation_name: str, a: float, b: float) -> float:
     """Execute the specified operation with error handling."""
     operations: dict[str, Callable[[float, float], float]] = {
-        "add": add,  # type: ignore[dict-item]
-        "subtract": subtract,  # type: ignore[dict-item]
-        "multiply": multiply,  # type: ignore[dict-item]
+        "add": add,
+        "subtract": subtract,
+        "multiply": multiply,
         "divide": divide,
     }
     if operation_name not in operations:
@@ -155,7 +155,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"{result_f:g}")
         else:
             # For other ops, print int when integral and reasonable size
-            if result_f.is_integer() and abs(result_f) < 1e15 and "." not in args.a and "." not in args.b:
+            if (
+                result_f.is_integer()
+                and abs(result_f) < 1e15
+                and "." not in args.a
+                and "." not in args.b
+            ):
                 print(int(result_f))
             elif result_f.is_integer() and ("." in args.a or "." in args.b):
                 print(f"{int(result_f)}.0")
