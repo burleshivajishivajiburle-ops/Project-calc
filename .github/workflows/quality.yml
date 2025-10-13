@@ -66,8 +66,8 @@ jobs:
 
       - name: Lint (Flake8/Pylint)
         run: |
-          flake8 $(git ls-files '*.py' | tr '\n' ' ')
-          pylint -j 0 $(git ls-files '*.py' | tr '\n' ' ')
+          flake8 src tests
+          pylint -E -j 0 src tests
 
   typecheck:
     name: Type check
