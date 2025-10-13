@@ -13,12 +13,7 @@ import logging
 import math
 from typing import Union
 
-from exceptions import (
-    DivisionByZeroError,
-    InvalidInputError,
-    OverflowError,
-    UnderflowError,
-)
+from exceptions import DivisionByZeroError, InvalidInputError, OverflowError, UnderflowError
 
 # Set up logging
 logger = logging.getLogger(__name__)
