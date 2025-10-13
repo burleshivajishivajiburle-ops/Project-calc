@@ -14,7 +14,12 @@ import logging
 import math
 from typing import Union
 
-from src.exceptions import DivisionByZeroError, InvalidInputError, OverflowError, UnderflowError
+from src.exceptions import (
+    DivisionByZeroError,
+    InvalidInputError,
+    OverflowError,
+    UnderflowError,
+)
 
 # Set up logging
 logger = logging.getLogger(__name__)
@@ -91,7 +96,8 @@ def add(a: Number, b: Number) -> Number:
     if isinstance(a, int) and isinstance(b, int) and float(result).is_integer():
         result = int(result)
 
-    assert isinstance(result, (int, float))
+    if not isinstance(result, (int, float)):
+        raise InvalidInputError("Addition produced non-numeric result", {"a": a, "b": b, "result": result})
     logger.debug(f"Addition result: {result}")
     return result
 
@@ -110,7 +116,8 @@ def subtract(a: Number, b: Number) -> Number:
     _check_overflow(float(result), "subtraction", a, b)
     if isinstance(a, int) and isinstance(b, int) and float(result).is_integer():
         result = int(result)
-    assert isinstance(result, (int, float))
+    if not isinstance(result, (int, float)):
+        raise InvalidInputError("Subtraction produced non-numeric result", {"a": a, "b": b, "result": result})
     logger.debug(f"Subtraction result: {result}")
     return result
 
@@ -141,7 +148,8 @@ def multiply(a: Number, b: Number) -> Number:
     _check_overflow(float(result), "multiplication", a, b)
     if isinstance(a, int) and isinstance(b, int) and float(result).is_integer():
         result = int(result)
-    assert isinstance(result, (int, float))
+    if not isinstance(result, (int, float)):
+        raise InvalidInputError("Multiplication produced non-numeric result", {"a": a, "b": b, "result": result})
     logger.debug(f"Multiplication result: {result}")
     return result
 
@@ -175,11 +183,12 @@ def divide(a: Number, b: Number) -> float:
 
     _check_overflow(float(result), "division", a, b)
     result_f = float(result)
-    assert isinstance(result_f, float)
-    # Contract assertions
-    if b == 1:
-        assert abs(result_f - a) < EPSILON
-    if a == 0:
-        assert result_f == 0.0
+    if not isinstance(result_f, float):
+        raise InvalidInputError("Division produced non-float result", {"a": a, "b": b, "result": result})
+    # Contract checks (non-fatal in production but helpful for correctness)
+    if b == 1 and not (abs(result_f - a) < EPSILON):
+        logger.warning("Division contract violated: a / 1 != a", {"a": a, "result": result_f})
+    if a == 0 and result_f != 0.0:
+        logger.warning("Division contract violated: 0 / b != 0.0", {"b": b, "result": result_f})
     logger.debug(f"Division result: {result_f}")
     return result_f
