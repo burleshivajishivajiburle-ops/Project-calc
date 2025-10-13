@@ -1,0 +1,99 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "venv: create",
+      "type": "shell",
+      "command": "python3 -m venv .venv"
+    },
+    {
+      "label": "venv: pip upgrade",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pip install --upgrade pip"
+    },
+    {
+      "label": "install: dev tools",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pip install -r requirements-dev.txt"
+    },
+    {
+      "label": "setup: dev",
+      "type": "shell",
+      "command": ". .venv/bin/activate 2>/dev/null || python3 -m venv .venv; . .venv/bin/activate && pip install --upgrade pip && pip install -r requirements-dev.txt"
+    },
+    {
+      "label": "fmt",
+      "type": "shell",
+      "command": ". .venv/bin/activate && black . && isort ."
+    },
+    {
+      "label": "lint",
+      "type": "shell",
+      "command": ". .venv/bin/activate && flake8 $(git ls-files '*.py' | tr '\n' ' ') && pylint -j 0 $(git ls-files '*.py' | tr '\n' ' ')"
+    },
+    {
+      "label": "test",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pytest -q"
+    },
+    {
+      "label": "coverage",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pytest --cov=src --cov-report=xml --cov-report=term"
+    },
+    {
+      "label": "typecheck",
+      "type": "shell",
+      "command": ". .venv/bin/activate && mypy src --explicit-package-bases"
+    },
+    {
+      "label": "coverage: gutters refresh",
+      "type": "shell",
+      "command": "echo 'Reload coverage.xml in Coverage Gutters'"
+    },
+    {
+      "label": "security",
+      "type": "shell",
+      "command": ". .venv/bin/activate && make security"
+    },
+    {
+      "label": "pre-commit: all-files",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pre-commit run --all-files"
+    },
+    {
+      "label": "quality: all",
+      "dependsOn": [
+        "fmt",
+        "lint",
+        "typecheck",
+        "coverage",
+        "security"
+      ]
+    },
+    {
+      "label": "learning: check progress",
+      "type": "shell",
+      "command": ". .venv/bin/activate && echo '=== Learning Progress ===' && pytest tests/ --tb=no -q && echo '\n=== Type Safety ===' && mypy src --explicit-package-bases",
+      "group": "test"
+    },
+    {
+      "label": "learning: test exceptions",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pytest tests/test_exceptions.py -v",
+      "group": "test"
+    },
+    {
+      "label": "learning: test operations",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pytest tests/test_operations.py -v",
+      "group": "test"
+    },
+    {
+      "label": "learning: test cli",
+      "type": "shell",
+      "command": ". .venv/bin/activate && pytest tests/test_cli.py -v",
+      "group": "test"
+    }
+  ]
+}
