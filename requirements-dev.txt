@@ -1,0 +1,15 @@
+black==24.8.0
+isort==5.13.2
+flake8==7.1.2
+pylint==3.0.0
+pytest>=7.0
+pytest-cov>=4.0
+pytest-pylint>=0.21
+debugpy>=1.6
+pre-commit>=3.0
+mypy>=1.5
+# Flake8 plugins (installed to match config behavior)
+flake8-bugbear>=24.2
+flake8-comprehensions>=3.14
+bandit>=1.7
+pip-audit>=2.7
